@@ -8,6 +8,7 @@ import com.example.library_management_system.payload.response.PageResponse;
 import com.example.library_management_system.service.BookService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Role;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,38 +27,13 @@ public class BookController {
         return ResponseEntity.ok(books);
     }
 
-    @PostMapping
-    public ResponseEntity<BookDTO> createBook(@Valid @RequestBody BookDTO dto) throws BookException {
-        BookDTO createdBook = bookService.createBook(dto);
-        return ResponseEntity.ok().body(createdBook);
-    }
-
-    @PostMapping("/bulk")
-    public ResponseEntity<List<BookDTO>> createBooksInBulk(@Valid @RequestBody List<BookDTO> dtos) throws BookException {
-        List<BookDTO> createdBooks = bookService.createBooksInBulk(dtos);
-        return ResponseEntity.ok().body(createdBooks);
-    }
-
     @GetMapping("/{id}")
     public ResponseEntity<BookDTO> getBookById(@PathVariable Long id) throws BookException {
         BookDTO bookDTO = bookService.getBookById(id);
         return ResponseEntity.ok().body(bookDTO);
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<BookDTO> updateBook(@PathVariable Long id,
-                                              @RequestBody BookDTO dto) throws BookException {
-            BookDTO bookDTO = bookService.updateBook(id, dto);
-            return ResponseEntity.ok().body(bookDTO);
-    }
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse> deleteBook(@PathVariable Long id) throws BookException {
-        bookService.deleteBook(id);
-        return ResponseEntity.ok(new ApiResponse("Book deleted Successfully",true));
-    }
-
-    @DeleteMapping("/{id}/hard")
+    @DeleteMapping("/admin/{id}/hard")
     public ResponseEntity<ApiResponse> hardDelete(@PathVariable Long id) throws BookException {
         bookService.hardDelete(id);
         return ResponseEntity.ok(new ApiResponse("Book deleted successfully(HARD)",true));
@@ -68,14 +44,6 @@ public class BookController {
             @RequestBody BookSearchRequest searchRequest){
         PageResponse<BookDTO> books = bookService.searchBookWithFilters(searchRequest);
         return ResponseEntity.ok(books);
-    }
-
-    @GetMapping("/stats")
-    public ResponseEntity<BookStatsResponse> getBookStats(){
-        long totalActive = bookService.getTotalActiveBooks();
-        long totalAvailable = bookService.getTotalAvailableBooks();
-
-        return ResponseEntity.ok(new BookStatsResponse(totalActive, totalAvailable));
     }
 
     @GetMapping("/search-new")

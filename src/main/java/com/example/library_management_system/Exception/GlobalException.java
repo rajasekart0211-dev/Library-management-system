@@ -1,6 +1,7 @@
 package com.example.library_management_system.Exception;
 
 import com.example.library_management_system.payload.response.ApiResponse;
+import com.example.library_management_system.payload.response.AuthResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
@@ -15,4 +16,5 @@ public class GlobalException {
                 new ApiResponse(ex.getMessage(), false)
         );
     }
+
 }
